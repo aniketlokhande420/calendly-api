@@ -1,0 +1,125 @@
+You are a software developer with 10+ years of experience.
+You have to create a python project for an assessment for an hiring process.
+
+ Core Features
+ 1. Calendly Integration
+
+Fetch doctor's schedule (working hours, existing appointments)
+ Get available time slots dynamically
+ Create new appointments
+ Handle different appointment types with durations:
+ General Consultation: 30 minutes
+ Follow-up: 15 minutes
+ Physical Exam: 45 minutes
+ Specialist Consultation: 60 minute
+
+
+Calendly API Integration
+
+
+Mock Calendly API
+implement these endpoints:
+ # Mock Calendly Endpoints to Implement 
+GET /api/calendly/availability 
+Query params: - appointment_type: "consultation" | "followup" | "physical" | "special- date: "2024-01-15" 
+
+Response: 
+{ 
+"date": "2024-01-15", 
+"available_slots": [ 
+{"start_time": "09:00", "end_time": "09:30", "available": true}, 
+{"start_time": "09:30", "end_time": "10:00", "available": false}, 
+{"start_time": "10:00", "end_time": "10:30", "available": true}, 
+... 
+] 
+}
+
+POST /api/calendly/book 
+Body:
+ { 
+} 
+"appointment_type": "consultation", 
+"date": "2024-01-15", 
+"start_time": "10:00", 
+"patient": { 
+"name": "John Doe", 
+"email": "john@example.com", 
+"phone": "+1-555-0100" 
+}, 
+"reason": "Annual checkup" 
+Response: 
+{ 
+"booking_id": "APPT-2024-001", 
+"status": "confirmed", 
+"confirmation_code": "ABC123", 
+"details": {...} 
+}
+
+
+Ask any information that is required to complete this assessment.
+
+
+
+1. Tech Stack Requirements
+
+
+FastAPI because it’s clean for assessments & async-ready.
+
+2. Storage Requirements
+
+Since this is a Mock Calendly API, in-memory will be fine.
+
+3. Doctor’s Working Hours
+
+What are the doctor's working hours?
+
+START_TIME = 9am
+END_TIME = 5pm
+Working days: All 7 days
+
+4. Existing Appointments
+
+Should I pre-load some dummy appointments?
+
+Yes you can
+Should I auto-generate 2–3 dummy bookings per day?
+
+5. Appointment Types & Durations
+
+You listed durations, but want to confirm final mapping:
+
+APPOINTMENT_TYPES = {
+    "consultation": 30,
+    "follow_up": 15,
+    "physical_exam": 45,
+    "specialist": 60
+}
+
+Please confirm exact names + durations.
+
+6. Booking Validation Rules
+
+When booking:
+
+If a slot partially overlaps another appointment → reject?
+Yes
+
+If slot moves beyond working hours → reject?
+Yes
+Should double bookings be prevented?
+Yes
+
+
+7. Response Format
+
+Should responses follow:
+
+Exact JSON examples provided
+
+8. Project Delivery Format
+
+How do you want the final project?
+
+GitHub-ready folder structure
+
+Also include README with instructions
